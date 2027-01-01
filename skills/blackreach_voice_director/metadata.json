@@ -1,0 +1,12 @@
+{
+  "name": "BlackReachVoiceDirector",
+  "display_name": "BlackReach Voice Director",
+  "author": "BlackReach",
+  "version": "1.0.0",
+  "description": {
+    "en": "Perform occasional guest-voice jokes, playful science-fiction banter, original homages and short verified classic quotations. Only in relaxed entertainment turns; never for controls, alerts or background speech. Restores the main voice after every performance."
+  },
+  "tags": ["Audio", "Entertainment", "Utility"],
+  "discovery_keywords": ["guest voice", "funny moment", "sci-fi quote", "joke", "banter", "classic science fiction", "impression", "Hitchhiker", "Star Trek", "HAL"],
+  "platforms": ["windows"]
+}

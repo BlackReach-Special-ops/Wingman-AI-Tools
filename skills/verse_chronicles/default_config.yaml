@@ -1,0 +1,14 @@
+module: skills.verse_chronicles.main
+api_version: 3
+name: VerseChronicles
+display_name: Verse Chronicles
+author: Scrapyard Wars
+version: 0.4.1
+auto_activate: false
+discoverable_by_default: false
+tags: [Game, Star Citizen, Overlay]
+requires: [sc_gamelog]
+description:
+  en: Generate an ongoing Star Citizen story from live mission logs and optional telemetry, with voice, HUD and persistent chapters.
+
+discovery_keywords: [verse chronicles, chronicle, captains log, start chronicles, stop chronicles, story narration, chronicles status, chronicles test]

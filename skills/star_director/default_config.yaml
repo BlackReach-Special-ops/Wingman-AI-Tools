@@ -1,0 +1,187 @@
+module: skills.star_director.main
+api_version: 3
+name: StarDirector
+display_name: Star Director
+author: GhostReach
+version: 0.3.1
+platforms:
+- windows
+tags:
+- Game
+- Star Citizen
+- Utility
+auto_activate: false
+discoverable_by_default: false
+description:
+  en: AI cinematography for Star Citizen. Prepare and play smooth automated external-camera
+    pans, tilts, dolly and tracking-style sequences. Wingman supplies numeric motion paths via its
+    native tools; explicitly roll and cut a prepared take. Save, retime and repeat. Not ship control or video recording.
+discovery_keywords:
+- star director
+- director
+- camera
+- cinematic
+- cinematography
+- camera shot
+- film
+- flyby
+- pan across fleet
+- pan camera
+- camera reveal
+- dolly
+- crane shot
+- camera calibration
+- roll camera
+- action camera
+- cut camera
+- stop camera
+- repeat camera shot
+property_groups:
+- id: mouse
+  name: Native camera calibration
+  hint: Calibrate at a stationary ship's external camera. Positive mouse counts and
+    rotation are estimates.
+- id: translation
+  name: Advanced camera translation
+  hint: F4 + arrows and Page Up/Down; opt-in, estimated movement only.
+  toggle: sd_translate
+- id: tracking
+  name: Optional OpenTrack
+  hint: Only when OpenTrack is selected.
+custom_properties:
+- id: sd_live
+  name: Enable live camera output
+  hint: Off by default. Turn on only after verifying external camera mode and bindings;
+    say Roll camera explicitly for each take.
+  value: false
+  required: true
+  property_type: boolean
+- id: sd_output
+  name: Camera output
+  hint: Native experimental Windows keyboard/mouse, or optional OpenTrack UDP.
+  value: Native
+  required: true
+  property_type: single_select
+  options:
+  - label: Native keyboard and mouse
+    value: Native
+  - label: OpenTrack
+    value: OpenTrack
+- id: sd_hz
+  name: Motion update rate
+  hint: 30, 60, 90 or 120; actual game response depends on frame rate.
+  value: 60
+  required: true
+  property_type: number
+- id: sd_countdown
+  name: Start countdown (seconds)
+  hint: 3–15 seconds. Game must already be in foreground.
+  value: 3
+  required: true
+  property_type: number
+- id: sd_studio_calibration
+  name: Use saved Studio calibration
+  hint: Read the local native-profile.json saved by the optional Star Director Studio
+    instead of the Wingman-specific mouse and translation settings. Close the Studio
+    before rolling a voice-directed take.
+  value: false
+  required: true
+  property_type: boolean
+- id: sd_mouse_x
+  name: Pan counts/degree
+  hint: Estimated mouse counts per degree of pan; calibrate.
+  value: 12
+  required: true
+  property_type: number
+  group: mouse
+- id: sd_mouse_y
+  name: Tilt counts/degree
+  hint: Estimated mouse counts per degree of tilt; calibrate.
+  value: 12
+  required: true
+  property_type: number
+  group: mouse
+- id: sd_invert_x
+  name: Reverse pan
+  hint: Invert generated horizontal mouse motion.
+  value: false
+  required: true
+  property_type: boolean
+  group: mouse
+- id: sd_invert_y
+  name: Reverse tilt
+  hint: Invert generated vertical mouse motion.
+  value: true
+  required: true
+  property_type: boolean
+  group: mouse
+- id: sd_hold_z
+  name: Hold Z freelook
+  hint: Only for confirmed hold-to-freelook; incompatible with F4 translation.
+  value: false
+  required: true
+  property_type: boolean
+  group: mouse
+- id: sd_translate
+  name: Enabled
+  hint: F4 translation is opt-in; requires calibrated external camera keys.
+  value: false
+  required: true
+  property_type: boolean
+  group: translation
+- id: sd_x_speed
+  name: X speed (cm/s estimate)
+  hint: Calibrate using small movement tests. Not game position readback.
+  value: 50
+  required: true
+  property_type: number
+  group: translation
+- id: sd_invert_tx
+  name: Reverse X
+  hint: Reverse direction of this translation axis.
+  value: false
+  required: true
+  property_type: boolean
+  group: translation
+- id: sd_y_speed
+  name: Y speed (cm/s estimate)
+  hint: Calibrate using small movement tests. Not game position readback.
+  value: 50
+  required: true
+  property_type: number
+  group: translation
+- id: sd_invert_ty
+  name: Reverse Y
+  hint: Reverse direction of this translation axis.
+  value: false
+  required: true
+  property_type: boolean
+  group: translation
+- id: sd_z_speed
+  name: Z speed (cm/s estimate)
+  hint: Calibrate using small movement tests. Not game position readback.
+  value: 50
+  required: true
+  property_type: number
+  group: translation
+- id: sd_invert_tz
+  name: Reverse Z
+  hint: Reverse direction of this translation axis.
+  value: false
+  required: true
+  property_type: boolean
+  group: translation
+- id: sd_pulse_ms
+  name: Minimum key pulse (ms)
+  hint: 10–300 ms; digital movement may step. F4 held throughout take.
+  value: 90
+  required: true
+  property_type: number
+  group: translation
+- id: sd_port
+  name: UDP port
+  hint: Localhost OpenTrack UDP input port.
+  value: 4242
+  required: true
+  property_type: number
+  group: tracking
